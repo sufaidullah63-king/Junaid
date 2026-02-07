@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junaid | Digital Artist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --dark: #020617;
+            --accent: #3b82f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            overflow-x: hidden;
+            color: var(--dark);
+        }
+
+        /* Animated Background Particles */
+        .bg-dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Hero Wrapper */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 10% 60px 10%; /* Top space increased */
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+        }
+
+        /* Text Side */
+        .hero-text h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+            animation: slideIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(90deg, var(--primary), #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: #64748b;
+            max-width: 550px;
+            margin-bottom: 40px;
+            animation: slideIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+        }
+
+        /* Buttons with Advance Hover */
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            animation: slideIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
+        }
+
+        .btn {
+            position: relative;
+            padding: 18px 38px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn-secondary {
+            color: var(--dark);
+            border: 2px solid #e2e8f0;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark);
+            color: white;
+            border-color: var(--dark);
+        }
+
+        /* Advance Image Section */
+        .hero-img-wrapper {
+            position: relative;
+            animation: reveal 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .image-card {
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            transform: perspective(1000px) rotateY(-10px);
+            transition: all 0.6s ease;
+            box-shadow: 30px 50px 80px rgba(0,0,0,0.1);
+        }
+
+        .image-card:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.02);
+        }
+
+        .image-card img {
+            width: 100%;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        /* Floating Badge */
+        .badge {
+            position: absolute;
+            bottom: 40px;
+            left: -20px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .dot { height: 12px; width: 12px; background: #22c55e; border-radius: 50%; }
+
+        /* Keyframes */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: scale(0.9) translateX(50px); }
+            to { opacity: 1; transform: scale(1) translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Mobile View */
+        @media (max-width: 968px) {
+            .container { grid-template-columns: 1fr; text-align: center; }
+            .hero-text p { margin: 0 auto 40px auto; }
+            .cta-group { justify-content: center; }
+            .hero-img-wrapper { margin-top: 50px; }
+            .hero { padding-top: 80px; }
+        }
+    </style>
+</head>
+<body>
+<nav class="junaid-nav">
+    <div class="nav-container">
+        <a href="#" class="nav-logo">JUNAID<span>.</span></a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" class="active">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Portfolio</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+        </ul>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+</nav>
+
+<style>
+    :root {
+        --primary-blue: #0066FF;
+        --nav-bg: rgba(255, 255, 255, 0.8);
+        --text-dark: #0f172a;
+    }
+
+    .junaid-nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px 0;
+        transition: 0.4s all ease;
+        backdrop-filter: blur(10px); /* Glass effect */
+        background: transparent;
+    }
+
+    /* Scroll hone par background change */
+    .junaid-nav.scrolled {
+        background: var(--nav-bg);
+        padding: 15px 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-container {
+        max-width: 1300px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 5%;
+    }
+
+    .nav-logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        text-decoration: none;
+        letter-spacing: -1px;
+    }
+
+    .nav-logo span { color: var(--primary-blue); }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 35px;
+    }
+
+    .nav-links li a {
+        text-decoration: none;
+        color: #64748b;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: 0.3s;
+    }
+
+    .nav-links li a:hover, .nav-links li a.active {
+        color: var(--primary-blue);
+    }
+
+    /* CTA Button in Nav */
+    .nav-cta {
+        background: var(--text-dark);
+        color: white !important;
+        padding: 12px 25px;
+        border-radius: 12px;
+        transition: 0.4s !important;
+    }
+
+    .nav-cta:hover {
+        background: var(--primary-blue);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 102, 255, 0.2);
+    }
+
+    /* Mobile Menu Icon */
+    .menu-toggle {
+        display: none;
+        cursor: pointer;
+    }
+
+    .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        background-color: var(--text-dark);
+        transition: 0.4s;
+    }
+
+    /* Mobile Responsive Logic */
+    @media (max-width: 900px) {
+        .menu-toggle { display: block; }
+
+        .nav-links {
+            position: fixed;
+            top: -100vh; /* Hidden by default */
+            left: 0;
+            flex-direction: column;
+            background: #fff;
+            width: 100%;
+            text-align: center;
+            padding: 100px 0 50px 0;
+            transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            z-index: -1;
+        }
+
+        .nav-links.active { top: 0; }
+
+        .nav-links li { margin: 20px 0; }
+        
+        /* Hamburger Animation */
+        .menu-toggle.is-active .bar:nth-child(2) { opacity: 0; }
+        .menu-toggle.is-active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .menu-toggle.is-active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    }
+</style>
+
+<script>
+    // 1. Mobile Menu Toggle
+    const menu = document.querySelector('#mobile-menu');
+    const menuLinks = document.querySelector('#navLinks');
+
+    menu.addEventListener('click', () => {
+        menu.classList.toggle('is-active');
+        menuLinks.classList.toggle('active');
+    });
+
+    // Close menu when clicking a link
+    document.querySelectorAll('.nav-links li a').forEach(n => n.addEventListener('click', () => {
+        menu.classList.remove('is-active');
+        menuLinks.classList.remove('active');
+    }));
+
+    // 2. Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('.junaid-nav');
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+
+    // 3. Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+
+    <div class="bg-dots"></div>
+
+    <section class="hero">
+        <div class="container">
+            
+            <div class="hero-text">
+                <h1>Hi, I’m Junaid – <br><span>Graphic Designer & Video Editor</span></h1>
+                <p>I transform complex ideas into high-impact visual stories. Specialized in premium branding and cinematic video editing.</p>
+                
+                <div class="cta-group">
+                    <a href="#" class="btn btn-primary">View Portfolio</a>
+                    <a href="#" class="btn btn-secondary">Hire Me Now</a>
+                </div>
+            </div>
+
+            <div class="hero-img-wrapper">
+                <div class="image-card">
+                    <img src="A.jpg" alt="Junaid Creative Portfolio">
+                </div>
+                <div class="badge">
+                    <div class="dot"></div>
+                    <span style="font-weight: 700; font-size: 0.9rem;">Available for Projects</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+<section class="junaid-ultimate-about" id="about-trigger">
+    <div class="about-wrapper">
+        
+        <div class="image-side">
+            <div class="fly-container" id="fly-img">
+                <img src="A.jpg" alt="Junaid" class="pixel-perfect-img">
+                <div class="experience-badge">Since 2021</div>
+            </div>
+        </div>
+
+        <div class="text-side">
+            <h2 class="about-heading">About Me</h2>
+            <div class="typing-container">
+                <p id="auto-writing-text"></p>
+                <span class="cursor">|</span>
+            </div>
+            
+            <div class="extra-content" id="fade-up-info">
+                <div class="skill-tag">Cinematic Editing</div>
+                <div class="skill-tag">Premium Branding</div>
+                <button class="action-btn">Download CV</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    :root {
+        --primary-blue: #0066FF;
+        --soft-text: #4a5568;
+        --white: #ffffff;
+    }
+
+    .junaid-ultimate-about {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        background: var(--white);
+        padding: 80px 5%;
+        overflow: hidden;
+    }
+
+    .about-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+    }
+
+    /* --- Image Fly Animation Styles --- */
+    .image-side {
+        perspective: 1000px;
+    }
+
+    .fly-container {
+        position: relative;
+        opacity: 0; /* JS handle karega */
+        transform: translateX(-200px) rotate(-15deg); /* Start position for fly */
+    }
+
+    .pixel-perfect-img {
+        width: 100%;
+        max-width: 450px;
+        border-radius: 40px;
+        box-shadow: 0 50px 80px rgba(0, 102, 255, 0.1);
+    }
+
+    .experience-badge {
+        position: absolute;
+        bottom: 30px;
+        right: -20px;
+        background: var(--primary-blue);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 20px;
+        font-weight: 800;
+        box-shadow: 0 20px 40px rgba(0, 102, 255, 0.3);
+    }
+
+    /* --- Text Side & Typing Cursor --- */
+    .about-heading {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: #1a202c;
+    }
+
+    .typing-container {
+        min-height: 150px; /* Text jump na kare */
+        margin-bottom: 30px;
+    }
+
+    #auto-writing-text {
+        font-size: 1.3rem;
+        line-height: 1.8;
+        color: var(--soft-text);
+        display: inline;
+    }
+
+    .cursor {
+        font-size: 1.5rem;
+        color: var(--primary-blue);
+        animation: blink 0.7s infinite;
+        font-weight: bold;
+    }
+
+    @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+    }
+
+    .extra-content {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    .skill-tag {
+        display: inline-block;
+        padding: 10px 20px;
+        background: #f0f7ff;
+        color: var(--primary-blue);
+        border-radius: 100px;
+        margin: 5px;
+        font-weight: 700;
+    }
+
+    .action-btn {
+        display: block;
+        margin-top: 30px;
+        padding: 18px 40px;
+        background: #000;
+        color: #fff;
+        border: none;
+        border-radius: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .action-btn:hover { background: var(--primary-blue); transform: translateY(-5px); }
+
+    /* Mobile Responsive */
+    @media (max-width: 900px) {
+        .about-wrapper { grid-template-columns: 1fr; text-align: center; }
+        .fly-container { transform: translateY(100px); }
+        .typing-container { min-height: auto; }
+    }
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+
+<script>
+    gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+    // 1. Setup Timeline
+    const aboutTL = gsap.timeline({
+        scrollTrigger: {
+            trigger: "#about-trigger",
+            start: "top 70%", // Jab section screen par aaye
+            toggleActions: "play none none none"
+        }
+    });
+
+    // 2. Image Fly-in Animation
+    aboutTL.to("#fly-img", {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        opacity: 1,
+        duration: 1.5,
+        ease: "power4.out"
+    });
+
+    // 3. Auto-Writing Text Animation (Yaha apni definition likhein)
+    aboutTL.to("#auto-writing-text", {
+        duration: 3,
+        text: "Main Junaid hoon, ek visual artist jo aapke boring content ko premium cinematic experience mein badalta hai. Graphic design aur High-end video editing ke zariye main aapke brand ki value ko 10x boost karta hoon. Har frame mera signature hai.",
+        ease: "none"
+    }, "-=0.5"); // Image ke aate hi likhna shuru kar dega
+
+    // 4. Info Fade-up
+    aboutTL.to("#fade-up-info", {
+        opacity: 1,
+        y: 0,
+        duration: 0.8
+    });
+
+    // 5. Image Hover Effect
+    const imgBox = document.querySelector('#fly-img');
+    imgBox.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 20;
+        const y = (e.clientY / window.innerHeight - 0.5) * 20;
+        gsap.to(".pixel-perfect-img", { rotationY: x, rotationX: -y, duration: 0.5 });
+    });
+</script>
+<section class="services-god-mode" id="services">
+    <div class="glow-filter"></div>
+    <div class="wrapper">
+        <div class="header-v2">
+            <h2 class="title-reveal">Premium <span class="blue-shine">Solutions</span></h2>
+            <p class="sub-reveal">Elevating brands through high-fidelity design & cinematic motion.</p>
+        </div>
+
+        <div class="grid-v2">
+            <div class="card-v2" data-image="C.jpg">
+                <div class="card-inner">
+                    <div class="visual-indicator">01</div>
+                    <div class="main-info">
+                        <h3>Graphic Design</h3>
+                        <p>Logo, Social Media, Posters, Thumbnails</p>
+                    </div>
+                    <div class="hover-reveal-bg" style="background-image: url('C.jpg');"></div>
+                    <div class="arrow-icon">↗</div>
+                </div>
+            </div>
+
+            <div class="card-v2" data-image="D.jpg">
+                <div class="card-inner">
+                    <div class="visual-indicator">02</div>
+                    <div class="main-info">
+                        <h3>Video Editing</h3>
+                        <p>YouTube, Reels, Promos, Color Grading</p>
+                    </div>
+                    <div class="hover-reveal-bg" style="background-image: url('D.jpg');"></div>
+                    <div class="arrow-icon">↗</div>
+                </div>
+            </div>
+
+            <div class="card-v2" data-image="E.jpg">
+                <div class="card-inner">
+                    <div class="visual-indicator">03</div>
+                    <div class="main-info">
+                        <h3>Branding</h3>
+                        <p>Identity, Strategy, Visual Language</p>
+                    </div>
+                    <div class="hover-reveal-bg" style="background-image: url('E.jpg');"></div>
+                    <div class="arrow-icon">↗</div>
+                </div>
+            </div>
+
+            <div class="card-v2" data-image="F.jpg">
+                <div class="card-inner">
+                    <div class="visual-indicator">04</div>
+                    <div class="main-info">
+                        <h3>VFX & Motion</h3>
+                        <p>Transitions, Effects, 2D/3D Animation</p>
+                    </div>
+                    <div class="hover-reveal-bg" style="background-image: url('F.jpg');"></div>
+                    <div class="arrow-icon">↗</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --electric-blue: #0066FF;
+        --soft-white: #f8fafc;
+        --border-color: rgba(0, 102, 255, 0.1);
+    }
+
+    .services-god-mode {
+        padding: 150px 0;
+        background: #ffffff;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Background Blue Glow */
+    .glow-filter {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(0, 102, 255, 0.04) 0%, transparent 70%);
+        top: -10%; left: -10%;
+        pointer-events: none;
+    }
+
+    .wrapper { max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+
+    .header-v2 { margin-bottom: 80px; text-align: left; }
+    
+    .title-reveal {
+        font-size: clamp(3rem, 7vw, 6rem);
+        font-weight: 800;
+        letter-spacing: -4px;
+        color: #0f172a;
+        line-height: 0.9;
+    }
+
+    .blue-shine {
+        color: var(--electric-blue);
+        position: relative;
+    }
+
+    .sub-reveal {
+        font-size: 1.3rem;
+        color: #64748b;
+        margin-top: 25px;
+        max-width: 500px;
+    }
+
+    /* Grid & Cards */
+    .grid-v2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .card-v2 {
+        height: 400px;
+        background: var(--soft-white);
+        border-radius: 45px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        cursor: pointer;
+        perspective: 1000px;
+        transition: transform 0.1s ease;
+    }
+
+    .card-inner {
+        position: relative;
+        width: 100%; height: 100%;
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        z-index: 10;
+    }
+
+    .visual-indicator {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--electric-blue);
+        opacity: 0.5;
+    }
+
+    .main-info h3 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        color: #1e293b;
+    }
+
+    .main-info p {
+        font-size: 1.1rem;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    /* The Secret Image Reveal */
+    .hover-reveal-bg {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transform: scale(1.2) rotate(5deg);
+        transition: all 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+        filter: saturate(1.5) brightness(0.8);
+        z-index: 1;
+    }
+
+    /* Hover States */
+    .card-v2:hover .hover-reveal-bg {
+        opacity: 0.3; /* Subtle Image Reveal */
+        transform: scale(1) rotate(0deg);
+    }
+
+    .card-v2:hover h3 { color: var(--electric-blue); }
+    
+    .arrow-icon {
+        font-size: 2rem;
+        align-self: flex-end;
+        transition: 0.4s;
+        color: var(--electric-blue);
+    }
+
+    .card-v2:hover .arrow-icon { transform: translate(10px, -10px); }
+
+    /* Mobile Fix */
+    @media (max-width: 900px) {
+        .grid-v2 { grid-template-columns: 1fr; }
+        .card-v2 { height: 350px; padding: 30px; }
+        .card-inner { padding: 40px; }
+    }
+</style>
+
+<script>
+    // 1. GSAP Scroll Entrance
+    gsap.from(".card-v2", {
+        scrollTrigger: {
+            trigger: ".grid-v2",
+            start: "top 80%",
+        },
+        y: 100,
+        opacity: 0,
+        stagger: 0.2,
+        duration: 1.5,
+        ease: "expo.out"
+    });
+
+    // 2. 3D Card Physics (Magnetic Effect)
+    const cards = document.querySelectorAll('.card-v2');
+
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const xRotation = ((y - rect.height / 2) / rect.height) * 20;
+            const yRotation = ((x - rect.width / 2) / rect.width) * -20;
+            
+            const string = `rotateX(${xRotation}deg) rotateY(${yRotation}deg) scale(0.98)`;
+            card.style.transform = string;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
+        });
+    });
+</script>
+<section class="portfolio-god-level" id="portfolio">
+    <div class="master-container">
+        
+        <div class="header-v3">
+            <h2 class="title-reveal">Signature <span class="blue-text">Works</span></h2>
+            <div class="filter-pills">
+                <button class="pill active" onclick="filterSelection('all')">All Universe</button>
+                <button class="pill" onclick="filterSelection('video')">Cinematics (Videos)</button>
+                <button class="pill" onclick="filterSelection('design')">Visual Art (Pics)</button>
+            </div>
+        </div>
+
+        <div class="grid-v3">
+            
+            <div class="item-v3 video">
+                <div class="inner-v3">
+                    <video src="W.mp4" poster="W.jpg" loop muted class="v-media"></video>
+                    <div class="play-overlay"><span>W</span><div class="pulse-play">▶</div></div>
+                    <div class="info-v3"><h3>Motion Reel</h3><p>Video Editing</p></div>
+                </div>
+            </div>
+
+            <div class="item-v3 video">
+                <div class="inner-v3">
+                    <video src="X.mp4" poster="X.jpg" loop muted class="v-media"></video>
+                    <div class="play-overlay"><span>X</span><div class="pulse-play">▶</div></div>
+                    <div class="info-v3"><h3>Product Ad</h3><p>Video Editing</p></div>
+                </div>
+            </div>
+
+            <div class="item-v3 video">
+                <div class="inner-v3">
+                    <video src="Y.mp4" poster="Y.jpg" loop muted class="v-media"></video>
+                    <div class="play-overlay"><span>Y</span><div class="pulse-play">▶</div></div>
+                    <div class="info-v3"><h3>Social Shorts</h3><p>Video Editing</p></div>
+                </div>
+            </div>
+
+            <div class="item-v3 video">
+                <div class="inner-v3">
+                    <video src="Z.mp4" poster="Z.jpg" loop muted class="v-media"></video>
+                    <div class="play-overlay"><span>Z</span><div class="pulse-play">▶</div></div>
+                    <div class="info-v3"><h3>VFX Showcase</h3><p>Video Editing</p></div>
+                </div>
+            </div>
+
+            <div class="item-v3 design">
+                <div class="inner-v3">
+                    <img src="H.jpg" alt="H" class="v-media">
+                    <div class="info-v3"><h3>Brand Identity</h3><p>Graphic Design</p></div>
+                </div>
+            </div>
+
+            <div class="item-v3 design">
+                <div class="inner-v3">
+                    <img src="I.jpg" alt="I" class="v-media">
+                    <div class="info-v3"><h3>Logo Design</h3><p>Graphic Design</p></div>
+                </div>
+            </div>
+
+            <div class="item-v3 design">
+                <div class="inner-v3">
+                    <img src="J.jpg" alt="J" class="v-media">
+                    <div class="info-v3"><h3>Post Design</h3><p>Graphic Design</p></div>
+                </div>
+            </div>
+
+            <div class="item-v3 design">
+                <div class="inner-v3">
+                    <img src="K.jpg" alt="K" class="v-media">
+                    <div class="info-v3"><h3>Banner Art</h3><p>Graphic Design</p></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    .portfolio-god-level { padding: 100px 5%; background: #ffffff; }
+    .master-container { max-width: 1400px; margin: 0 auto; }
+    
+    .header-v3 { text-align: center; margin-bottom: 60px; }
+    .title-reveal { font-size: 4rem; font-weight: 800; letter-spacing: -3px; }
+    .blue-text { color: #0066FF; }
+
+    .filter-pills { display: flex; justify-content: center; gap: 15px; margin-top: 30px; }
+    .pill { padding: 12px 30px; border-radius: 100px; border: 1px solid #eee; background: white; font-weight: 700; cursor: pointer; transition: 0.4s; }
+    .pill.active { background: #0066FF; color: white; border-color: #0066FF; }
+
+    /* Grid Layout */
+    .grid-v3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; }
+
+    .item-v3 { position: relative; height: 450px; border-radius: 35px; overflow: hidden; transform: scale(1); transition: 0.5s cubic-bezier(0.2, 1, 0.3, 1); }
+    .inner-v3 { width: 100%; height: 100%; position: relative; }
+    
+    .v-media { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+    
+    /* Video Specific Styles */
+    .play-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.2); color: white; opacity: 1; transition: 0.4s; }
+    .play-overlay span { font-size: 5rem; font-weight: 900; opacity: 0.1; position: absolute; }
+    .pulse-play { width: 70px; height: 70px; background: #0066FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; animation: pulse 2s infinite; }
+
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 102, 255, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(0, 102, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 102, 255, 0); } }
+
+    /* Info Reveal */
+    .info-v3 { position: absolute; bottom: -100px; left: 0; width: 100%; padding: 40px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; transition: 0.5s; }
+    .item-v3:hover .info-v3 { bottom: 0; }
+    .item-v3:hover .v-media { transform: scale(1.1); }
+    .item-v3:hover .play-overlay { background: rgba(0,102,255,0.4); }
+
+    /* Filter Classes */
+    .item-v3.hide { display: none; }
+
+    @media (max-width: 768px) { .grid-v3 { grid-template-columns: 1fr; } .item-v3 { height: 350px; } }
+</style>
+
+<script>
+    // Filtering Logic
+    function filterSelection(c) {
+        var x, i;
+        x = document.getElementsByClassName("item-v3");
+        if (c == "all") c = "";
+        for (i = 0; i < x.length; i++) {
+            x[i].classList.add("hide");
+            if (x[i].className.indexOf(c) > -1) x[i].classList.remove("hide");
+        }
+        // Button Active State
+        var btns = document.getElementsByClassName("pill");
+        for (var j = 0; j < btns.length; j++) {
+            btns[j].addEventListener("click", function(){
+                var current = document.getElementsByClassName("active");
+                current[0].className = current[0].className.replace(" active", "");
+                this.className += " active";
+            });
+        }
+    }
+
+    // Auto-Play Video on Hover
+    const vids = document.querySelectorAll('.item-v3.video');
+    vids.forEach(v => {
+        const video = v.querySelector('video');
+        v.addEventListener('mouseenter', () => video.play());
+        v.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
+    });
+</script>
+<section class="junaid-tech-stack" id="skills">
+    <div class="stack-container">
+        
+        <div class="stack-header">
+            <h2 class="stack-title">Power <span>Stack</span></h2>
+            <p class="stack-subtitle">The industry-leading tools I use to bring your ideas to life.</p>
+        </div>
+
+        <div class="stack-grid">
+            
+            <div class="stack-column">
+                <h3 class="category-name">Graphic Mastery</h3>
+                
+                <div class="skill-meter" data-percent="95">
+                    <div class="skill-info">
+                        <span>Adobe Photoshop</span>
+                        <span class="pct">95%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill fill-blue"></div>
+                    </div>
+                </div>
+
+                <div class="skill-meter" data-percent="90">
+                    <div class="skill-info">
+                        <span>Adobe Illustrator</span>
+                        <span class="pct">90%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill fill-blue"></div>
+                    </div>
+                </div>
+
+                <div class="skill-meter" data-percent="100">
+                    <div class="skill-info">
+                        <span>Canva Expert</span>
+                        <span class="pct">100%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill fill-blue"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stack-column">
+                <h3 class="category-name">Motion Engine</h3>
+                
+                <div class="skill-meter" data-percent="98">
+                    <div class="skill-info">
+                        <span>Premiere Pro</span>
+                        <span class="pct">98%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill fill-cyan"></div>
+                    </div>
+                </div>
+
+                <div class="skill-meter" data-percent="85">
+                    <div class="skill-info">
+                        <span>After Effects</span>
+                        <span class="pct">85%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill fill-cyan"></div>
+                    </div>
+                </div>
+
+                <div class="skill-meter" data-percent="95">
+                    <div class="skill-info">
+                        <span>CapCut (Desktop/Mobile)</span>
+                        <span class="pct">95%</span>
+                    </div>
+                    <div class="meter-track">
+                        <div class="meter-fill fill-cyan"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --electric: #0066FF;
+        --neon: #00D1FF;
+        --soft-gray: #f1f5f9;
+    }
+
+    .junaid-tech-stack {
+        padding: 120px 5%;
+        background: #ffffff;
+        position: relative;
+    }
+
+    .stack-container { max-width: 1200px; margin: 0 auto; }
+
+    .stack-header { text-align: center; margin-bottom: 80px; }
+    .stack-title { font-size: 4rem; font-weight: 800; letter-spacing: -3px; }
+    .stack-title span { color: var(--electric); }
+    .stack-subtitle { color: #64748b; font-size: 1.2rem; margin-top: 15px; }
+
+    .stack-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+    }
+
+    .category-name {
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: 40px;
+        color: #0f172a;
+        border-left: 5px solid var(--electric);
+        padding-left: 20px;
+    }
+
+    /* Skill Meters */
+    .skill-meter { margin-bottom: 35px; cursor: default; }
+
+    .skill-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #334155;
+    }
+
+    .pct { color: var(--electric); font-family: monospace; }
+
+    .meter-track {
+        width: 100%;
+        height: 10px;
+        background: var(--soft-gray);
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .meter-fill {
+        position: absolute;
+        top: 0; left: 0;
+        height: 100%;
+        width: 0%; /* JS handle karega */
+        border-radius: 20px;
+        transition: width 2s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+
+    .fill-blue { background: linear-gradient(90deg, var(--electric), var(--neon)); }
+    .fill-cyan { background: linear-gradient(90deg, var(--neon), #00ffcc); }
+
+    /* Hover Interaction */
+    .skill-meter:hover .meter-fill {
+        filter: brightness(1.2);
+        box-shadow: 0 0 15px rgba(0, 102, 255, 0.3);
+    }
+
+    @media (max-width: 900px) {
+        .stack-grid { grid-template-columns: 1fr; gap: 50px; }
+        .stack-title { font-size: 3rem; }
+    }
+</style>
+
+<script>
+    // Scroll-Triggered Progress Bars
+    gsap.registerPlugin(ScrollTrigger);
+
+    const meters = document.querySelectorAll('.skill-meter');
+
+    meters.forEach(meter => {
+        const fill = meter.querySelector('.meter-fill');
+        const percent = meter.getAttribute('data-percent');
+
+        gsap.to(fill, {
+            scrollTrigger: {
+                trigger: meter,
+                start: "top 90%",
+            },
+            width: percent + "%",
+            duration: 2,
+            ease: "expo.out"
+        });
+    });
+</script>
+<section class="testimonials-luxury" id="reviews">
+    <div class="testi-header">
+        <span class="top-tag">Social Proof</span>
+        <h2 class="testi-title">Client <span>Success</span> Stories</h2>
+    </div>
+
+    <div class="testimonial-slider">
+        <div class="testi-track">
+            
+            <div class="testi-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback">"Junaid is a wizard! He transformed our boring raw footage into a cinematic masterpiece. His eye for detail in color grading is unmatched."</p>
+                <div class="client-info">
+                    <img src="https://ui-avatars.com/api/?name=Alex+Smith&background=0066FF&color=fff" alt="Client">
+                    <div>
+                        <h4>Alex Smith</h4>
+                        <span>United States 🇺🇸</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testi-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback">"Highly creative graphic designer. The thumbnails he made for my YouTube channel increased my CTR by 15%. Highly recommended!"</p>
+                <div class="client-info">
+                    <img src="https://ui-avatars.com/api/?name=Sarah+Khan&background=00D1FF&color=fff" alt="Client">
+                    <div>
+                        <h4>Sarah Khan</h4>
+                        <span>United Kingdom 🇬🇧</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testi-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback">"Professional communication and top-tier branding work. He delivered the project 2 days before the deadline. Brilliant experience."</p>
+                <div class="client-info">
+                    <img src="https://ui-avatars.com/api/?name=Marco+Rossi&background=1d1d1f&color=fff" alt="Client">
+                    <div>
+                        <h4>Marco Rossi</h4>
+                        <span>Italy 🇮🇹</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testi-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback">"Best video editor I've worked with. His transitions are smooth and the pacing of the video is perfect for social media reels."</p>
+                <div class="client-info">
+                    <img src="https://ui-avatars.com/api/?name=David+Lee&background=0066FF&color=fff" alt="Client">
+                    <div>
+                        <h4>David Lee</h4>
+                        <span>Australia 🇦🇺</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testi-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="feedback">"Junaid's logo design captured my brand's soul perfectly. It's clean, modern, and very memorable. Truly a visionary artist."</p>
+                <div class="client-info">
+                    <img src="https://ui-avatars.com/api/?name=Emma+Wilson&background=00D1FF&color=fff" alt="Client">
+                    <div>
+                        <h4>Emma Wilson</h4>
+                        <span>Canada 🇨🇦</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --primary-blue: #0066FF;
+        --soft-bg: #f8fafc;
+    }
+
+    .testimonials-luxury {
+        padding: 100px 0;
+        background: #ffffff;
+        overflow: hidden;
+    }
+
+    .testi-header { text-align: center; margin-bottom: 60px; }
+    .top-tag { color: var(--primary-blue); font-weight: 800; letter-spacing: 3px; font-size: 0.8rem; text-transform: uppercase; }
+    .testi-title { font-size: 3.5rem; font-weight: 800; margin-top: 10px; letter-spacing: -2px; }
+    .testi-title span { color: var(--primary-blue); }
+
+    /* Infinite Animation */
+    .testimonial-slider {
+        display: flex;
+        width: 100%;
+    }
+
+    .testi-track {
+        display: flex;
+        gap: 30px;
+        animation: scrollInfinite 30s linear infinite;
+        padding: 20px;
+    }
+
+    .testi-track:hover { animation-play-state: paused; }
+
+    @keyframes scrollInfinite {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(calc(-350px * 4)); }
+    }
+
+    .testi-card {
+        flex: 0 0 350px;
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 35px;
+        border: 1px solid #f1f5f9;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+        transition: 0.4s;
+    }
+
+    .testi-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        border-color: var(--primary-blue);
+        box-shadow: 0 30px 60px rgba(0, 102, 255, 0.1);
+    }
+
+    .stars { color: #FFB800; margin-bottom: 20px; font-size: 0.9rem; }
+    
+    .feedback {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #475569;
+        margin-bottom: 30px;
+        font-style: italic;
+    }
+
+    .client-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .client-info img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .client-info h4 { font-size: 1.1rem; font-weight: 800; color: #1e293b; }
+    .client-info span { font-size: 0.85rem; color: #94a3b8; font-weight: 600; }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .testi-title { font-size: 2.5rem; }
+        .testi-card { flex: 0 0 300px; padding: 30px; }
+    }
+</style>
+<section class="junaid-contact-supreme" id="contact">
+    <div class="contact-wrapper">
+        
+        <div class="contact-grid">
+            
+            <div class="contact-info-side">
+                <span class="hire-tag">Available for Projects</span>
+                <h2 class="hire-title">Let’s work together on your <span>next project</span></h2>
+                <p class="hire-desc">Aapke paas koi vision hai? Mere paas use reality mein badalne ka hunar hai. Drop a message and let's create something legendary.</p>
+                
+                <div class="direct-links">
+                    <a href="mailto:yourname@email.com" class="contact-item">
+                        <div class="c-icon">📧</div>
+                        <div>
+                            <p>Email Me</p>
+                            <span>junaid@example.com</span>
+                        </div>
+                    </a>
+
+                    <a href="https://wa.me/yournumber" class="contact-item whatsapp">
+                        <div class="c-icon">💬</div>
+                        <div>
+                            <p>WhatsApp</p>
+                            <span>+92 300 0000000</span>
+                        </div>
+                    </a>
+
+                    <a href="https://fiverr.com/yourlink" class="contact-item fiverr">
+                        <div class="c-icon">🚀</div>
+                        <div>
+                            <p>Fiverr Profile</p>
+                            <span>Order on Fiverr</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form-side">
+                <form class="supreme-form">
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Your Message</label>
+                        <textarea rows="5" placeholder="Tell me about your project..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>Send Message</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="mini-footer">
+            <p>© 2026 Junaid Studio. All Rights Reserved.</p>
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --blue-vibe: #0066FF;
+        --dark-vibe: #0f172a;
+        --soft-vibe: #f8fafc;
+    }
+
+    .junaid-contact-supreme {
+        padding: 120px 5% 50px 5%;
+        background: #ffffff;
+        position: relative;
+    }
+
+    .contact-wrapper { max-width: 1300px; margin: 0 auto; }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 80px;
+        align-items: center;
+    }
+
+    /* Left Info Side */
+    .hire-tag { color: var(--blue-vibe); font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; }
+    .hire-title { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin: 20px 0; color: var(--dark-vibe); }
+    .hire-title span { color: var(--blue-vibe); }
+    .hire-desc { font-size: 1.2rem; color: #64748b; margin-bottom: 40px; }
+
+    .direct-links { display: flex; flex-direction: column; gap: 20px; }
+    
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+        background: var(--soft-vibe);
+        border-radius: 25px;
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+        border: 1px solid transparent;
+    }
+
+    .contact-item:hover {
+        background: #ffffff;
+        border-color: var(--blue-vibe);
+        transform: translateX(10px);
+        box-shadow: 0 10px 30px rgba(0, 66, 255, 0.05);
+    }
+
+    .c-icon { font-size: 1.5rem; background: #fff; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+    .contact-item p { font-weight: 800; color: var(--dark-vibe); margin: 0; }
+    .contact-item span { font-size: 0.9rem; color: #64748b; }
+
+    /* Form Side */
+    .contact-form-side {
+        background: #ffffff;
+        padding: 50px;
+        border-radius: 40px;
+        box-shadow: 0 40px 100px rgba(0,0,0,0.05);
+        border: 1px solid #f1f5f9;
+    }
+
+    .input-group { margin-bottom: 25px; }
+    .input-group label { display: block; font-weight: 700; margin-bottom: 10px; color: var(--dark-vibe); }
+    
+    .input-group input, .input-group textarea {
+        width: 100%;
+        padding: 15px 20px;
+        border-radius: 15px;
+        border: 2px solid #f1f5f9;
+        background: var(--soft-vibe);
+        font-size: 1rem;
+        transition: 0.3s;
+        outline: none;
+    }
+
+    .input-group input:focus, .input-group textarea:focus {
+        border-color: var(--blue-vibe);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 20px;
+        background: var(--dark-vibe);
+        color: #fff;
+        border: none;
+        border-radius: 15px;
+        font-size: 1.1rem;
+        font-weight: 800;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: 0.4s;
+    }
+
+    .submit-btn:hover { background: var(--blue-vibe); transform: translateY(-3px); }
+
+    .mini-footer { margin-top: 100px; text-align: center; border-top: 1px solid #eee; padding-top: 30px; color: #94a3b8; font-weight: 600; }
+
+    /* Mobile Friendly */
+    @media (max-width: 900px) {
+        .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+        .contact-form-side { padding: 30px; }
+        .hire-title { font-size: 2.5rem; }
+    }
+</style>
+<footer class="junaid-final-footer">
+    <div class="footer-container">
+        
+        <div class="footer-grid">
+            
+            <div class="footer-col branding">
+                <h2 class="footer-logo">JUNAID<span>.</span></h2>
+                <p class="footer-tagline">Visual Architect & Video Storyteller. Creating digital legacies since 2021.</p>
+                <div class="social-mini-icons">
+                    <a href="#" class="s-link">IG</a>
+                    <a href="#" class="s-link">TW</a>
+                    <a href="#" class="s-link">BE</a>
+                    <a href="#" class="s-link">LI</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">About Me</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">My Work</a></li>
+                    <li><a href="#reviews">Testimonials</a></li>
+                    <li><a href="#contact">Hire Me</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Graphic Design</a></li>
+                    <li><a href="#">Video Editing</a></li>
+                    <li><a href="#">Social Media Kit</a></li>
+                    <li><a href="#">Motion Graphics</a></li>
+                    <li><a href="#">YouTube Branding</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Let's Talk</h4>
+                <ul class="footer-contact">
+                    <li><span>📧</span> junaid@example.com</li>
+                    <li><span>💬</span> +92 300 0000000</li>
+                    <li><span>🚀</span> Fiverr.com/YourUser</li>
+                </ul>
+                <a href="#contact" class="footer-cta">Start a Project</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div class="line-sep"></div>
+            <div class="bottom-flex">
+                <p>© 2026 Junaid Studio. All Rights Reserved.</p>
+                <p>Designed with ❤️ for Excellence</p>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<style>
+    :root {
+        --footer-bg: #ffffff;
+        --accent-blue: #0066FF;
+        --text-main: #1d1d1f;
+        --text-muted: #86868b;
+    }
+
+    .junaid-final-footer {
+        padding: 100px 5% 40px 5%;
+        background: var(--footer-bg);
+        border-top: 1px solid #f1f5f9;
+        color: var(--text-main);
+    }
+
+    .footer-container {
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        gap: 50px;
+        margin-bottom: 60px;
+    }
+
+    /* Branding Column */
+    .footer-logo { font-size: 2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 20px; }
+    .footer-logo span { color: var(--accent-blue); }
+    .footer-tagline { color: var(--text-muted); line-height: 1.6; max-width: 300px; margin-bottom: 25px; }
+
+    .social-mini-icons { display: flex; gap: 15px; }
+    .s-link { 
+        text-decoration: none; font-weight: 800; font-size: 0.8rem; color: var(--text-main);
+        width: 35px; height: 35px; border: 1px solid #eee; display: flex; align-items: center; 
+        justify-content: center; border-radius: 10px; transition: 0.3s;
+    }
+    .s-link:hover { background: var(--accent-blue); color: white; border-color: var(--accent-blue); }
+
+    /* Links Styling */
+    .footer-col h4 { font-size: 1.1rem; font-weight: 800; margin-bottom: 25px; color: var(--text-main); }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; transition: 0.3s; }
+    .footer-links a:hover { color: var(--accent-blue); padding-left: 5px; }
+
+    /* Contact Info */
+    .footer-contact { list-style: none; padding: 0; margin-bottom: 25px; }
+    .footer-contact li { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; color: var(--text-muted); font-weight: 600; }
+    .footer-contact span { color: var(--accent-blue); }
+
+    .footer-cta {
+        display: inline-block; padding: 12px 25px; background: var(--text-main); color: white;
+        text-decoration: none; border-radius: 12px; font-weight: 700; transition: 0.3s;
+    }
+    .footer-cta:hover { background: var(--accent-blue); transform: translateY(-3px); }
+
+    /* Footer Bottom */
+    .line-sep { width: 100%; height: 1px; background: #eee; margin-bottom: 30px; }
+    .bottom-flex { display: flex; justify-content: space-between; align-items: center; color: #94a3b8; font-size: 0.9rem; font-weight: 600; }
+
+    /* Mobile Friendly */
+    @media (max-width: 900px) {
+        .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 600px) {
+        .footer-grid { grid-template-columns: 1fr; text-align: center; }
+        .branding, .footer-tagline { margin: 0 auto; }
+        .social-mini-icons { justify-content: center; margin-bottom: 30px; }
+        .bottom-flex { flex-direction: column; gap: 10px; }
+    }
+</style>
+
+</body>
+</html>
